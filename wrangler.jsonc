@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Static Assets
+  // Repo: RillStudios/rill-studios-website
+  "name": "rill-studios-website",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    // Website files live in the repository root
+    "directory": "./"
+  }
+}
