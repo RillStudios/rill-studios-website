@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rill Studios | Digital presence. Real growth.</title>
+<meta name="description" content="Practical digital marketing support for independent businesses in West Yorkshire: social media content, Google Business Profile support and website improvements. Monthly packages from £99." />
+<meta name="theme-color" content="#17283D" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Rill Studios | Digital presence. Real growth." />
+<meta property="og:description" content="Practical social media content, Google Business Profile support and website improvements for independent businesses in West Yorkshire." />
+<style>
+  :root {
+    --navy: #17283D;
+    --ivory: #F5F1E9;
+    --teal: #2A6E67;        /* Dark Teal: AA contrast on white/ivory for text and fills */
+    --teal-soft: #7FC4BB;   /* Light Teal: accent text on navy, 7.47:1 */
+    --slate: #303943;
+    --white: #FFFFFF;
+    --ink-soft: rgba(245, 241, 233, 0.85);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .btn:hover { transition: none; transform: none; }
+  }
+  body {
+    font-family: "Open Sans", "Segoe UI", Aptos, system-ui, sans-serif;
+    color: var(--slate);
+    background: var(--ivory);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  h1, h2, h3, .btn, .nav a, .nav .brand span {
+    font-family: Montserrat, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  /* Skip link (keyboard users) */
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--teal); color: var(--white); padding: 10px 18px;
+    border-radius: 0 0 8px 0; font-weight: 600; text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
+
+  /* Visible focus for all interactive elements */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--teal-soft);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy);
+    box-shadow: 0 2px 10px rgba(23, 40, 61, 0.25);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1080px; margin: 0 auto;
+  }
+  .nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav .brand span {
+    font-weight: 700; font-size: 17px; letter-spacing: 0.08em;
+    color: var(--ivory); text-transform: uppercase;
+  }
+  .nav ul { display: flex; gap: 26px; list-style: none; }
+  .nav a {
+    color: var(--ivory); text-decoration: none; font-size: 13.5px;
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+  }
+  .nav a:hover { color: var(--teal-soft); }
+
+  /* Hamburger: hidden on desktop */
+  .nav-toggle {
+    display: none; background: none; border: 2px solid var(--teal-soft);
+    border-radius: 8px; padding: 8px 10px; cursor: pointer;
+  }
+  .nav-toggle .bar { display: block; width: 22px; height: 2px; background: var(--ivory); margin: 5px 0; }
+  .nav-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 720px) {
+    .nav { flex-wrap: wrap; }
+    .nav-toggle { display: block; }
+    .nav ul {
+      display: none; flex-direction: column; gap: 0;
+      width: 100%; padding: 8px 0 4px;
+    }
+    .nav ul.open { display: flex; }
+    .nav ul li { border-top: 1px solid rgba(245, 241, 233, 0.15); }
+    .nav ul li:first-child { border-top: none; }
+    .nav ul a { display: block; padding: 13px 4px; font-size: 14px; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(42, 110, 103, 0.4), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, #1d3049 100%);
+    color: var(--ivory);
+    padding: 88px 0 104px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 5.2vw, 56px); font-weight: 700; line-height: 1.15;
+    max-width: 640px; margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--teal-soft); font-style: normal; }
+  .hero p.lead { font-size: 19px; max-width: 600px; color: var(--ink-soft); margin-bottom: 14px; }
+  .hero .local-note { font-size: 15px; color: var(--ink-soft); margin-bottom: 36px; }
+  .hero .local-note strong { color: var(--teal-soft); font-weight: 600; }
+  .btn {
+    display: inline-block; padding: 14px 30px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 14px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-teal { background: var(--teal); color: var(--white); box-shadow: 0 6px 18px rgba(42, 110, 103, 0.45); }
+  .btn-outline { border: 2px solid var(--teal-soft); color: var(--teal-soft); margin-top: 12px; }
+  .btn-outline:hover { background: rgba(127, 196, 187, 0.15); }
+  @media (min-width: 721px) {
+    .btn-outline { margin-left: 12px; margin-top: 0; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 80px 0; }
+  .eyebrow {
+    display: inline-block; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal);
+    margin-bottom: 12px;
+  }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; color: var(--navy); margin-bottom: 18px; }
+  .section-intro { max-width: 640px; margin-bottom: 44px; font-size: 17px; }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--white); border-radius: 12px; padding: 30px 26px;
+    border: 1px solid rgba(23, 40, 61, 0.08);
+    box-shadow: 0 4px 16px rgba(23, 40, 61, 0.06);
+  }
+  .card .icon {
+    width: 46px; height: 46px; border-radius: 10px; background: var(--teal);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+  .card p { font-size: 15px; color: var(--slate); }
+
+  /* ---------- Pricing ---------- */
+  .pricing { background: var(--white); }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--ivory); border-radius: 12px; padding: 30px 26px;
+    border: 1px solid rgba(23, 40, 61, 0.1);
+    display: flex; flex-direction: column;
+  }
+  .price-card h3 { font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
+  .price-card .amount { font-family: Montserrat, sans-serif; font-size: 40px; font-weight: 700; color: var(--navy); margin: 10px 0 2px; }
+  .price-card .amount small { font-size: 15px; font-weight: 600; color: var(--slate); }
+  .price-card ul { list-style: none; margin: 18px 0 24px; flex: 1; }
+  .price-card li { padding-left: 28px; position: relative; font-size: 14.5px; margin-bottom: 9px; }
+  .price-card li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 11px; height: 11px; background: var(--teal); border-radius: 3px;
+  }
+  .price-card .btn { text-align: center; }
+  .pricing .fine-print { font-size: 13.5px; color: rgba(48, 57, 67, 0.75); margin-top: 28px; max-width: 720px; }
+
+  /* ---------- Why choose us ---------- */
+  .why { background: var(--navy); color: var(--ivory); }
+  .why h2 { color: var(--ivory); }
+  .why .eyebrow { color: var(--teal-soft); }
+  .why ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; max-width: 760px; }
+  @media (max-width: 720px) { .why ul { grid-template-columns: 1fr; } }
+  .why li { padding-left: 30px; position: relative; font-size: 15.5px; }
+  .why li::before {
+    content: ""; position: absolute; left: 0; top: 9px;
+    width: 12px; height: 12px; background: var(--teal-soft); border-radius: 3px;
+  }
+
+  /* ---------- Work (portfolio) ---------- */
+  .work-intro-tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--teal); background: rgba(42, 110, 103, 0.1);
+    padding: 8px 14px; border-radius: 6px; margin-bottom: 30px;
+  }
+  .work-block { margin-bottom: 56px; }
+  .work-block:last-child { margin-bottom: 0; }
+  .work-heading { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  .work-heading h3 { font-size: 20px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; }
+  .work-heading .sector { font-size: 13px; color: rgba(48, 57, 67, 0.7); }
+  .work-block > p { max-width: 680px; font-size: 15px; margin-bottom: 20px; }
+  .post-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .post-strip { grid-template-columns: 1fr; } }
+  /* Instagram-style post mock-up */
+  .post {
+    background: var(--white); border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(23, 40, 61, 0.1);
+    box-shadow: 0 4px 16px rgba(23, 40, 61, 0.07);
+    display: flex; flex-direction: column;
+  }
+  .post-header {
+    display: flex; align-items: center; gap: 9px; padding: 11px 14px;
+    border-bottom: 1px solid rgba(23, 40, 61, 0.07);
+  }
+  .post-header .avatar {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--navy);
+    color: var(--ivory); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Montserrat, sans-serif; flex-shrink: 0;
+  }
+  .post-header .handle { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+  .post-visual { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; }
+  .post-visual .headline {
+    font-family: Montserrat, sans-serif; font-weight: 700;
+    font-size: clamp(17px, 2vw, 22px); line-height: 1.25; max-width: 250px;
+  }
+  .post-visual .subline { font-size: 12.5px; margin-top: 8px; max-width: 240px; }
+  .pv-salon-1 { background: linear-gradient(135deg, #EAD9C8, #C9A98E); color: var(--navy); }
+  .pv-salon-2 { background: var(--navy); color: var(--ivory); }
+  .pv-salon-3 { background: linear-gradient(160deg, #F0E6DA, #DCC9B4); color: var(--navy); }
+  .pv-cafe-1 { background: var(--navy); color: var(--ivory); }
+  .pv-cafe-2 { background: linear-gradient(135deg, var(--teal), #1F524D); color: var(--white); }
+  .pv-cafe-3 { background: var(--ivory); color: var(--navy); border-top: 1px solid rgba(23,40,61,0.07); border-bottom: 1px solid rgba(23,40,61,0.07); }
+  .pv-trades-1 { background: linear-gradient(135deg, var(--slate), var(--navy)); color: var(--ivory); }
+  .pv-trades-2 { background: var(--teal); color: var(--white); }
+  .pv-trades-3 { background: var(--ivory); color: var(--navy); border-top: 1px solid rgba(23,40,61,0.07); border-bottom: 1px solid rgba(23,40,61,0.07); }
+  .post-caption { padding: 12px 14px 14px; font-size: 13px; color: var(--slate); }
+  .post-caption strong { color: var(--navy); }
+  .post-cta {
+    margin: 4px 14px 14px; align-self: flex-start; font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--white);
+    background: var(--teal); padding: 7px 12px; border-radius: 6px;
+  }
+  .concept-tag {
+    display: block; margin-top: 16px; font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--teal);
+    background: rgba(42, 110, 103, 0.1); padding: 8px 12px; border-radius: 6px; width: fit-content;
+  }
+
+  /* ---------- About ---------- */
+  .about { background: var(--white); }
+  .about .wrap { max-width: 780px; text-align: center; }
+  .about p { font-size: 17px; margin-bottom: 14px; }
+  .about .towns { font-size: 15px; color: rgba(48, 57, 67, 0.8); }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; }
+  .contact .box {
+    background: var(--white); border-radius: 14px; padding: 46px 34px; max-width: 640px;
+    margin: 0 auto; border: 1px solid rgba(23, 40, 61, 0.08);
+    box-shadow: 0 6px 22px rgba(23, 40, 61, 0.08);
+  }
+  .contact p { max-width: 480px; margin: 0 auto 26px; }
+  .contact .email-note { font-size: 13.5px; color: rgba(48, 57, 67, 0.7); margin-top: 16px; }
+  .contact .email-note a { color: var(--teal); font-weight: 600; }
+
+  /* ---------- Privacy notice ---------- */
+  .privacy { background: var(--white); padding: 56px 0; }
+  .privacy .wrap { max-width: 780px; }
+  .privacy h2 { font-size: 22px; }
+  .privacy .draft-banner {
+    background: rgba(42, 110, 103, 0.1); border-left: 4px solid var(--teal);
+    padding: 12px 16px; border-radius: 6px; font-size: 13.5px; margin-bottom: 24px;
+  }
+  .privacy h3 { font-size: 14.5px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; margin: 20px 0 6px; }
+  .privacy p, .privacy li { font-size: 14.5px; }
+  .privacy ul { margin: 6px 0 6px 20px; }
+  .privacy .placeholder { color: var(--teal); font-weight: 600; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--navy); color: rgba(245, 241, 233, 0.8); padding: 30px 0; font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: var(--teal-soft); }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ NAV (Home | Services | Work | About | Contact) ============ -->
+<header>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Rill Studios home">
+      <!-- R monogram: navy circle, ivory R, teal accent (matches Instagram profile logo) -->
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="30" fill="#17283D"/>
+        <path d="M22 46V18h12.5c6 0 10 3.4 10 8.9 0 3.9-2.1 6.8-5.6 8L46 46h-7.6l-6-10h-4.2v10H22Zm6.2-15.4h5.4c2.6 0 4.3-1.4 4.3-3.7 0-2.3-1.7-3.6-4.3-3.6h-5.4v7.3Z" fill="#F5F1E9"/>
+        <path d="M40 50c-5 2.5-10.5 3.5-15 3.3 2.3-3.6 5.2-6.4 9.8-7.7 2.6-.7 4.4.7 5.2 4.4Z" fill="#2A6E67"/>
+      </svg>
+      <span>Rill Studios</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <ul id="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>Make your business stand out <em>online.</em></h1>
+    <p class="lead">Practical digital marketing and creative support for independent businesses: thoughtful social media content, Google Business Profile support and straightforward website improvements.</p>
+    <p class="local-note">Based in West Yorkshire, supporting independent businesses in <strong>Dewsbury, Mirfield, Heckmondwike, Cleckheaton and Liversedge</strong>.</p>
+    <a class="btn btn-teal" href="#contact">Request a free introductory chat</a>
+    <a class="btn btn-outline" href="#services">Explore services</a>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2>Practical support, priced for small businesses</h2>
+    <p class="section-intro">Straightforward monthly packages. No jargon, no lock-in, no promises we can't keep.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/><path d="M8 9h8M8 12h5"/></svg>
+        </div>
+        <h3>Social media content</h3>
+        <p>Branded posts, captions and a practical monthly content calendar to keep your business visible. We plan content around your real menus, services, offers and seasonal moments, using photographs you approve.</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 10 10l-1.5 5.5L14 14l1.5-5.5Z"/></svg>
+        </div>
+        <h3>Google Business Profile support</h3>
+        <p>Accurate business information, profile updates and helpful content that makes it easier for local customers to find you. We keep your opening hours, services and posts up to date.</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 13h6"/></svg>
+        </div>
+        <h3>Website improvements</h3>
+        <p>Clear service information, stronger calls to action and a more useful customer journey. Website work is scoped and quoted separately from the monthly packages, so you only pay for what you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <span class="eyebrow">Monthly packages</span>
+    <h2>Simple pricing, clear inclusions</h2>
+    <p class="section-intro">Every package starts with a free introductory chat, and you approve all content before anything is published.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="amount">£99 <small>/ month</small></div>
+        <ul>
+          <li>4 branded social media posts</li>
+          <li>Captions for every post</li>
+          <li>Monthly content calendar</li>
+          <li>One consolidated revision round</li>
+        </ul>
+        <a class="btn btn-teal" href="#contact">Enquire about Starter</a>
+      </div>
+      <div class="price-card">
+        <h3>Growth</h3>
+        <div class="amount">£175 <small>/ month</small></div>
+        <ul>
+          <li>8 branded social media posts</li>
+          <li>Captions for every post</li>
+          <li>Monthly content calendar</li>
+          <li>One consolidated revision round</li>
+          <li>Basic monthly performance summary</li>
+        </ul>
+        <a class="btn btn-teal" href="#contact">Enquire about Growth</a>
+      </div>
+      <div class="price-card">
+        <h3>Complete</h3>
+        <div class="amount">£225 <small>/ month</small></div>
+        <ul>
+          <li>8 branded social media posts</li>
+          <li>Captions for every post</li>
+          <li>Monthly content calendar</li>
+          <li>Google Business Profile support and updates</li>
+          <li>One consolidated revision round</li>
+          <li>Monthly performance report</li>
+        </ul>
+        <a class="btn btn-teal" href="#contact">Enquire about Complete</a>
+      </div>
+    </div>
+    <p class="fine-print">Packages initially cover one agreed social media platform. You supply approved photographs, logos and accurate business information. Packages do not include paid advertising, photography or video production, inbox or community management, unlimited revisions, or guaranteed leads, sales or search rankings. Website improvements are scoped and quoted separately. Monthly rolling arrangement, payment in advance.</p>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why">
+  <div class="wrap">
+    <span class="eyebrow">Why choose us</span>
+    <h2>Built around the realities of running a small business</h2>
+    <ul>
+      <li>Straightforward monthly packages with no jargon</li>
+      <li>Clear communication and reliable delivery</li>
+      <li>Thoughtful creative work, grounded locally</li>
+      <li>Content designed around your customers, not vanity metrics</li>
+      <li>You approve everything before it goes out</li>
+      <li>Simple monthly pricing from £99</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WORK (portfolio) ============ -->
+<section id="work">
+  <div class="wrap">
+    <span class="eyebrow">Our work</span>
+    <h2>Sample campaigns</h2>
+    <p class="section-intro">The kind of branded social content we create, shown as it would appear in a feed. All examples below are created to demonstrate our approach.</p>
+    <p class="work-intro-tag">All portfolio content on this page is concept work: fictional examples. Rill Studios has no client work to display yet.</p>
+
+    <!-- Campaign 1: The Salon Room -->
+    <div class="work-block">
+      <div class="work-heading">
+        <h3>The Salon Room</h3>
+        <span class="sector">Fictional salon · new-season refresh campaign</span>
+      </div>
+      <p>Three posts that build a seasonal campaign: a launch message, a consultation prompt and a between-appointments care tip, each with a caption and a clear call to action.</p>
+      <div class="post-strip">
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">SR</span><span class="handle">The Salon Room</span></div>
+          <div class="post-visual pv-salon-1">
+            <div class="headline">A fresh season, a fresh look.</div>
+            <div class="subline">New-season styles are here.</div>
+          </div>
+          <p class="post-caption"><strong>A fresh season, a fresh look.</strong> Autumn appointments are filling up. Ready for a change?</p>
+          <span class="post-cta">Book now</span>
+        </article>
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">SR</span><span class="handle">The Salon Room</span></div>
+          <div class="post-visual pv-salon-2">
+            <div class="headline">Not sure which treatment is right for you?</div>
+            <div class="subline">Book a free consultation.</div>
+          </div>
+          <p class="post-caption"><strong>Not sure which treatment is right for you?</strong> Book a relaxed consultation and we'll talk it through.</p>
+          <span class="post-cta">Ask about appointments</span>
+        </article>
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">SR</span><span class="handle">The Salon Room</span></div>
+          <div class="post-visual pv-salon-3">
+            <div class="headline">A little care between appointments goes a long way.</div>
+            <div class="subline">Tip: book your trim every 6–8 weeks.</div>
+          </div>
+          <p class="post-caption"><strong>A little care goes a long way.</strong> Regular trims keep your style looking its best between visits.</p>
+          <span class="post-cta">Book now</span>
+        </article>
+      </div>
+      <span class="concept-tag">Concept work — fictional example created to demonstrate our approach.</span>
+    </div>
+
+    <!-- Campaign 2: The Mill Café -->
+    <div class="work-block">
+      <div class="work-heading">
+        <h3>The Mill Café</h3>
+        <span class="sector">Fictional café · weekend brunch campaign</span>
+      </div>
+      <p>Menu-led weekend content: a table-booking prompt, a signature dish spotlight and a share-with-a-friend post.</p>
+      <div class="post-strip">
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">MC</span><span class="handle">The Mill Café</span></div>
+          <div class="post-visual pv-cafe-1">
+            <div class="headline">Your weekend table is waiting.</div>
+            <div class="subline">Brunch served Saturday &amp; Sunday, 9–2.</div>
+          </div>
+          <p class="post-caption"><strong>Your weekend table is waiting.</strong> Good coffee, fresh bakes and time well spent.</p>
+          <span class="post-cta">View the menu</span>
+        </article>
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">MC</span><span class="handle">The Mill Café</span></div>
+          <div class="post-visual pv-cafe-2">
+            <div class="headline">This weekend's star: sourdough, poached eggs &amp; roasted tomatoes.</div>
+            <div class="subline">Made fresh, every morning.</div>
+          </div>
+          <p class="post-caption"><strong>This weekend's star:</strong> sourdough, poached eggs and roasted tomatoes on the vine. Simple, done properly.</p>
+          <span class="post-cta">Visit us this weekend</span>
+        </article>
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">MC</span><span class="handle">The Mill Café</span></div>
+          <div class="post-visual pv-cafe-3">
+            <div class="headline">Bringing a friend? Save this for your next catch-up.</div>
+            <div class="subline">The corner table is the best seat in the house.</div>
+          </div>
+          <p class="post-caption"><strong>Bringing a friend?</strong> Tag them below and save this for your next catch-up.</p>
+          <span class="post-cta">Plan your visit</span>
+        </article>
+      </div>
+      <span class="concept-tag">Concept work — fictional example created to demonstrate our approach.</span>
+    </div>
+
+    <!-- Campaign 3: Riverside Property Services -->
+    <div class="work-block">
+      <div class="work-heading">
+        <h3>Riverside Property Services</h3>
+        <span class="sector">Fictional trades business · home maintenance campaign</span>
+      </div>
+      <p>Straightforward, trustworthy content for a trades business: a clear service message, a project showcase prompt and an enquiry post.</p>
+      <div class="post-strip">
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">RP</span><span class="handle">Riverside Property</span></div>
+          <div class="post-visual pv-trades-1">
+            <div class="headline">Small jobs. Finished properly.</div>
+            <div class="subline">Local home maintenance, done right.</div>
+          </div>
+          <p class="post-caption"><strong>Small jobs. Finished properly.</strong> From leaky taps to full refreshes, we treat your home like our own.</p>
+          <span class="post-cta">Request a quote</span>
+        </article>
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">RP</span><span class="handle">Riverside Property</span></div>
+          <div class="post-visual pv-trades-2">
+            <div class="headline">Before &amp; after: a tired bathroom, restored.</div>
+            <div class="subline">Another local project, start to finish.</div>
+          </div>
+          <p class="post-caption"><strong>Before &amp; after:</strong> this local bathroom went from tired to transformed in five days. Client-approved photos only, always.</p>
+          <span class="post-cta">See our work</span>
+        </article>
+        <article class="post">
+          <div class="post-header"><span class="avatar" aria-hidden="true">RP</span><span class="handle">Riverside Property</span></div>
+          <div class="post-visual pv-trades-3">
+            <div class="headline">Planning a home improvement project?</div>
+            <div class="subline">Tell us what you have in mind.</div>
+          </div>
+          <p class="post-caption"><strong>Planning a project?</strong> Tell us what you have in mind and we'll give you a clear, honest quote.</p>
+          <span class="post-cta">Get in touch</span>
+        </article>
+      </div>
+      <span class="concept-tag">Concept work — fictional example created to demonstrate our approach.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h2>A small, independent studio, local to West Yorkshire</h2>
+    <p>We are an independent digital marketing studio helping local businesses improve how they present themselves online. Our approach combines creative thinking with practical marketing support, clear pricing and reliable communication.</p>
+    <p class="towns">We work with independent businesses across Dewsbury, Mirfield, Heckmondwike, Cleckheaton and Liversedge.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's start with a conversation</h2>
+    <div class="box">
+      <p>The best first step is a short, free introductory conversation. Tell us a little about your business and we will come back with practical suggestions.</p>
+      <!-- Enquiry form: live Google Form. Opens in a new tab; email remains as an alternative contact route. -->
+      <a class="btn btn-teal" href="https://forms.gle/6CMkbWgPVkRCPeRbA" target="_blank" rel="noopener">Request a free introductory chat <span class="visually-hidden">(opens in a new tab)</span></a>
+      <p class="email-note">When you submit an enquiry, we use the details you provide to respond. Read our <a href="#privacy">Privacy &amp; Cookie Policy</a> for more information.</p>
+      <p class="email-note">Or email <a href="mailto:hello.rillstudio@gmail.com">hello.rillstudio@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY & COOKIE POLICY ============ -->
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <span class="eyebrow">Privacy</span>
+    <h2>Privacy &amp; Cookie Policy</h2>
+    <p><strong>Last updated: 30 December 2026</strong></p>
+    <p>This policy explains how Rill Studios handles personal information when you visit this website, contact us, enquire about our services or become a client. It also explains our intended use of cookies and similar technologies. We will update this policy when our services or data practices change.</p>
+
+    <h3>1. Who is responsible for your information?</h3>
+    <p><strong>John Michael Williams</strong>, trading as <strong>Rill Studios</strong>, is the data controller for the personal information described in this policy, unless we explain that we are processing information on a client's behalf. You can contact us at <a href="mailto:hello.rillstudio@gmail.com">hello.rillstudio@gmail.com</a>. Our business correspondence address will be added here once a suitable business address has been arranged. We do not publish a home address in this notice.</p>
+
+    <h3>2. Information we may collect</h3>
+    <ul>
+      <li><strong>Enquiries:</strong> your name, business name, email address (if supplied), telephone number (if supplied), business location, website or social-media link, preferred contact method and the details you include in your enquiry.</li>
+      <li><strong>Client administration:</strong> contact details, business information, correspondence, proposals, contracts, approvals, invoices, payment references and records needed to manage our working relationship.</li>
+      <li><strong>Content and account work:</strong> business profile information, photographs, videos, logos, brand materials, post copy and other material supplied or approved by a client. Images may contain identifiable people. Clients are responsible for ensuring they have the rights and permissions needed to provide material and authorise its use.</li>
+      <li><strong>Website and device information:</strong> if analytics or advertising technologies are enabled after the required consent, information such as device/browser details, approximate location, pages viewed, interactions and online identifiers may be collected by the relevant providers.</li>
+      <li><strong>Marketing preferences:</strong> whether you have consented to marketing, objected or unsubscribed, and records needed to respect those choices.</li>
+    </ul>
+    <p>Please do not send us sensitive personal information unless it is genuinely necessary and we have agreed how it will be handled.</p>
+
+    <h3>3. How we receive information</h3>
+    <p>We receive information directly from you through our Google enquiry form, email, telephone, text message, WhatsApp Business (if/when set up), meetings and client communications. We may also obtain limited business contact details from publicly available business websites or directories when considering relevant business-to-business contact. We do not treat a publicly listed email address as consent to receive marketing.</p>
+
+    <h3>4. How and why we use information</h3>
+    <ul>
+      <li><strong>To respond to enquiries and arrange introductory conversations:</strong> to take steps at your request before entering a contract, and where appropriate our legitimate interests in responding to relevant business enquiries.</li>
+      <li><strong>To provide and administer services:</strong> where processing is necessary to perform our contract with you, including preparing content, obtaining approvals, publishing or scheduling agreed material and updating business profiles.</li>
+      <li><strong>To manage payments and accounts:</strong> to perform our contract and meet legal obligations, including applicable tax and accounting requirements.</li>
+      <li><strong>To protect our business and keep records:</strong> where necessary for our legitimate interests, such as maintaining appropriate business records, resolving disputes and establishing or defending legal claims.</li>
+      <li><strong>To send direct marketing:</strong> only where permitted by applicable electronic-marketing rules. We may contact relevant corporate subscribers about business services where the law allows, and we will identify ourselves and provide a simple opt-out. We will not send unsolicited marketing emails or texts to individual subscribers, including sole traders and certain partnerships, unless we have the consent or another lawful route required by law. We will keep and respect suppression records for people who opt out.</li>
+      <li><strong>To measure website use and advertising:</strong> Google Analytics and Meta Pixel are intended to be used in future, but will not be activated unless and until they have been implemented and the required consent has been obtained. See the cookie section below.</li>
+    </ul>
+
+    <h3>5. Client social media accounts and personal data</h3>
+    <p>Where a client authorises it, we may access their social-media or business-profile accounts to prepare, schedule and publish approved content and make agreed profile updates. We do not offer inbox management, and we do not plan to send direct messages or reply to customer comments on a client's behalf. We ask clients to provide only the access and information needed for the agreed work.</p>
+    <p>A client will usually remain responsible for deciding why and how personal data in its accounts is used. If we process personal data on a client's documented instructions, we may act as its data processor and the parties should put an appropriate data-processing agreement and security arrangements in place before that processing begins. This policy does not replace that agreement.</p>
+
+    <h3>6. Who we share information with</h3>
+    <p>We do not sell personal information. We may share information with service providers where needed to operate Rill Studios or deliver agreed services:</p>
+    <ul>
+      <li><strong>Google:</strong> Google Forms and Sheets for enquiries and response records, Gmail for email, and Google Drive for contracts, invoices, client documents and design files.</li>
+      <li><strong>Cloudflare:</strong> website hosting and delivery.</li>
+      <li><strong>Canva:</strong> creating and storing client design materials.</li>
+      <li><strong>Meta and social platforms:</strong> where needed to access client-authorised Instagram/Facebook accounts, schedule or publish content, or update profiles.</li>
+      <li><strong>Revolut:</strong> Revolut Pro for payments and related transaction records. Clients may also pay by bank transfer through their own bank.</li>
+      <li><strong>WhatsApp:</strong> WhatsApp Business may be used for client communications once configured.</li>
+      <li><strong>Analytics and advertising providers:</strong> Google Analytics and Meta Pixel may be added in future, only with the required consent and after the website is configured to prevent non-essential tracking before consent.</li>
+    </ul>
+    <p>We may also disclose information where required by law, to professional advisers, or where reasonably necessary to establish, exercise or defend legal claims. We will only give providers the information needed for their role and will take appropriate steps to protect it.</p>
+
+    <h3>7. International processing</h3>
+    <p>Some technology providers may process information outside the United Kingdom. Where personal information is transferred internationally, we will rely on an applicable adequacy regulation or put an appropriate safeguard in place, as required by UK data-protection law. The provider's own privacy information may explain its processing and locations in more detail.</p>
+
+    <h3>8. How long we keep information</h3>
+    <ul>
+      <li><strong>Unsuccessful enquiries:</strong> normally up to 12 months after our last contact, unless we need to retain a limited record for a longer period to manage an objection or legal issue.</li>
+      <li><strong>Client files and working documents:</strong> normally up to 12 months after the client relationship ends, unless a longer period is needed for an ongoing matter or legal claim.</li>
+      <li><strong>Invoices and accounting records:</strong> normally 6 years where required for tax and accounting purposes.</li>
+      <li><strong>Marketing suppression records:</strong> limited information may be retained for as long as needed to ensure that we respect an opt-out.</li>
+    </ul>
+    <p>We will securely delete or anonymise information when it is no longer needed, subject to legal requirements and the need to retain evidence of consent or objections.</p>
+
+    <h3>9. Keeping information secure</h3>
+    <p>We restrict access to business information to the sole trader operating Rill Studios. Our current precautions include two-step verification on the Google account, password/PIN protection on the business computer and access controls on business accounts and files. No online service or storage method can be guaranteed completely secure, but we take reasonable steps to protect the information we hold.</p>
+
+    <h3>10. Your data-protection rights</h3>
+    <p>Depending on the circumstances, you may have the right to request access to your personal information, have inaccurate information corrected, request erasure or restriction, object to certain processing (including direct marketing), request portability, or withdraw consent where processing is based on consent. These rights are subject to legal conditions and exceptions. To make a request, email <a href="mailto:hello.rillstudio@gmail.com">hello.rillstudio@gmail.com</a>. You also have the right to complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk/make-a-complaint</a>.</p>
+
+    <h3>11. Cookies and similar technologies</h3>
+    <p>Cookies are small files stored on your device. Similar technologies, including pixels and tags, can also collect information about how a website is used. <strong>This version of the Rill Studios website does not intentionally use analytics or advertising cookies, pixels or tags.</strong> The website's basic pages and navigation do not require an analytics or advertising cookie preference to operate.</p>
+    <p>Google Analytics and Meta Pixel are being considered for future use but are not installed or active in this version. If we introduce them, we will first implement and test a consent mechanism so that non-essential tracking does not run before you have given the required consent. We will update this policy with the relevant purposes and technologies and provide a clear way to accept or reject non-essential tracking and change or withdraw your choice later.</p>
+    <p>Our website host and service providers may process technical information needed to deliver and secure the website, such as connection and request logs. This is distinct from optional analytics or advertising tracking.</p>
+
+    <h3>12. Third-party content and links</h3>
+    <p>This website may link to third-party websites. We are not responsible for their privacy practices, so please read their privacy information. We do not currently intend to embed external feeds, maps, videos or other third-party widgets. If we add embedded content in future, it may allow the provider to collect information when you view or interact with it; we will review the relevant consent requirements and update this policy before introducing it.</p>
+
+    <h3>13. Changes to this policy</h3>
+    <p>We may update this policy to reflect changes in our services, providers or legal requirements. The latest version and its update date will be published on this page. If a change materially affects how we use information already collected, we will take any further steps required by law.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <span>John Michael Williams trading as Rill Studios · West Yorkshire</span>
+    <span><a href="#privacy">Privacy &amp; Cookie Policy</a> · <a href="mailto:hello.rillstudio@gmail.com">hello.rillstudio@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation toggle.
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('nav-menu');
+    if (!toggle || !menu) return;
+
+    function closeMenu() {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+  })();
+</script>
+
+</body>
+</html>
